@@ -1,0 +1,31 @@
+/* Structure of a Binary Search Tree node
+class Node {
+  public:
+    int data;
+    Node* left;
+    Node* right;
+    Node(int val) {
+        data = val;
+        left = right = nullptr;
+    }
+};*/
+
+class Solution {
+  public:
+    int inOrderSuccessor(Node *root, Node *k) {
+        if(root==NULL)return -1;
+        Node* successor = nullptr;
+
+        while (root != nullptr) {
+            if (k->data >= root->data) {
+                root = root->right;
+            } else {
+                successor = root;
+                root = root->left;
+            }
+        }
+        return (successor!=NULL)?successor->data:-1;
+        // code here
+        
+    }
+};
